@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main>
+    <h2>Login</h2>
+    <form id="login">
+      <input name="email" placeholder="Email" required>
+      <input name="password" type="password" placeholder="Password" required>
+      <button>Login</button>
+    </form>
+    <p>Or <a href="/register.html">register</a></p>
+  </main>
+  <script>
+  document.getElementById('login').addEventListener('submit', async e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const res = await fetch('/api/auth/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:fd.get('email'),password:fd.get('password')})});
+    const j = await res.json();
+    if (res.ok) { localStorage.setItem('token', j.token); location.href = '/'; } else { alert(j.error || 'Login failed'); }
+  });
+  </script>
+</body>
+</html>
